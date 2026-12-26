@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f6f9" />
+  <title>Vehicle Leads | MNA Insurance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="leads-page">
+  <main class="dashboard-shell">
+    <header class="dashboard-header">
+      <a class="brand dashboard-brand" href="dashboard.html" aria-label="MNA Insurance dashboard">
+        <span class="brand-mark" aria-hidden="true">MNA</span>
+        <span class="brand-name">MNA <span>INSURANCE</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="workspace-label">Agency workspace</span>
+        <span class="agent-avatar" aria-label="Signed in as MNA Agent">MA</span>
+        <a class="logout-button" href="index.html">Sign out</a>
+      </div>
+    </header>
+
+    <section class="dashboard-content" aria-labelledby="dashboard-title">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow card-eyebrow">MNA INSURANCE · WORKSPACE</p>
+          <h1 id="dashboard-title">Vehicle leads</h1>
+          <p class="dashboard-intro">Manage customer details, follow-ups, and documents.</p>
+        </div>
+        <p class="workspace-date" id="workspace-date"></p>
+      </div>
+
+      <nav class="lead-navigation" aria-label="Lead status and calendar">
+        <button class="lead-nav-button active" type="button" data-status="New Leads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20"></path><circle cx="9.5" cy="7.5" r="3.5"></circle><path d="M19 8v6m-3-3h6"></path></svg>
+          <span>New Leads</span><strong id="new-count">0</strong>
+        </button>
+        <button class="lead-nav-button" type="button" data-status="Loss">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6m0-6-6 6"></path></svg>
+          <span>Loss</span><strong id="loss-count">0</strong>
+        </button>
+        <button class="lead-nav-button" type="button" data-status="Reschedule">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.8-4L3 10"></path><path d="M3 4v6h6M4 13a8 8 0 0 0 14.8 4L21 14"></path><path d="M21 20v-6h-6"></path></svg>
+          <span>Reschedule</span><strong id="reschedule-count">0</strong>
+        </button>
+        <button class="lead-nav-button" type="button" data-status="Successful">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path><circle cx="12" cy="12" r="9"></circle></svg>
+          <span>Successful</span><strong id="successful-count">0</strong>
+        </button>
+        <button class="lead-nav-button calendar-nav-button" type="button" id="calendar-toggle"
+          aria-expanded="false" aria-controls="calendar-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"></path></svg>
+          <span>Calendar</span><span class="calendar-date-label" id="selected-date-label"></span>
+        </button>
+      </nav>
+
+      <section class="calendar-panel" id="calendar-panel" hidden aria-label="Choose a date">
+        <div class="calendar-header">
+          <button type="button" class="calendar-arrow" id="previous-month" aria-label="Previous month">‹</button>
+          <h2 id="calendar-month"></h2>
+          <button type="button" class="calendar-arrow" id="next-month" aria-label="Next month">›</button>
+        </div>
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="calendar-grid" id="calendar-days"></div>
+      </section>
+
+      <section class="entry-card" aria-labelledby="entry-title">
+        <div class="entry-heading">
+          <div>
+            <p class="eyebrow card-eyebrow">CUSTOMER DETAILS</p>
+            <h2 id="entry-title">Add a vehicle lead</h2>
+          </div>
+          <div class="vehicle-switch" role="group" aria-label="Select vehicle type">
+            <button type="button" class="vehicle-button active" data-vehicle="Bike" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="18.5" cy="17.5" r="3.5"></circle><path d="m5.5 17.5 4-7h4l5 7m-9-7 3 7h6m-8-10h3"></path></svg>
+              Bike
+            </button>
+            <button type="button" class="vehicle-button" data-vehicle="Car" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 1.5-5h11L19 11l2 2v5h-2v2h-3v-2H8v2H5v-2H3v-5z"></path><path d="M6.5 14h.01M17.5 14h.01M6 11h12"></path></svg>
+              Car
+            </button>
+          </div>
+        </div>
+
+        <form id="lead-form">
+          <div class="lead-form-grid">
+            <div class="field">
+              <label for="customer-name">Customer name</label>
+              <input id="customer-name" name="customerName" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="registration-number">Registration number</label>
+              <input id="registration-number" name="registrationNumber" type="text" placeholder="e.g. TN 00 AB 1234" required />
+            </div>
+            <div class="field field-wide">
+              <label for="customer-address">Address</label>
+              <textarea id="customer-address" name="address" rows="2" autocomplete="street-address" required></textarea>
+            </div>
+            <div class="field">
+              <label for="engine-number">Engine number</label>
+              <input id="engine-number" name="engineNumber" type="text" required />
+            </div>
+            <div class="field">
+              <label for="chassis-number">Chassis number</label>
+              <input id="chassis-number" name="chassisNumber" type="text" required />
+            </div>
+            <div class="field">
+              <label for="lead-date">Follow-up date</label>
+              <input id="lead-date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="lead-time">Follow-up time</label>
+              <input id="lead-time" name="time" type="time" required />
+            </div>
+            <div class="field">
+              <label for="lead-status">Lead status</label>
+              <select id="lead-status" name="status">
+                <option>New Leads</option>
+                <option>Loss</option>
+                <option>Reschedule</option>
+                <option>Successful</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cover-document">Cover document</label>
+              <label class="upload-control" for="cover-document">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4"></path><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"></path></svg>
+                <span id="file-name">Choose a document</span>
+              </label>
+              <input class="file-input" id="cover-document" name="coverDocument" type="file" accept=".pdf,.png,.jpg,.jpeg" />
+              <small class="field-help">Selected on this device only; not uploaded.</small>
+            </div>
+            <div class="field">
+              <label for="document-date">Document upload date</label>
+              <input id="document-date" name="documentDate" type="date" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <p id="form-message" role="status" aria-live="polite"></p>
+            <button class="submit-button" type="submit">Add lead <span aria-hidden="true">+</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="records-card" aria-labelledby="records-title">
+        <div class="records-heading">
+          <div>
+            <p class="eyebrow card-eyebrow">FOLLOW-UP LIST</p>
+            <h2 id="records-title">Next leads <span id="active-filter-label">· New Leads</span></h2>
+          </div>
+          <p id="record-date-label"></p>
+        </div>
+        <div class="records-list" id="records-list" aria-live="polite"></div>
+        <div class="pagination">
+          <span id="page-label">Page 1</span>
+          <div>
+            <button type="button" id="previous-page" aria-label="Previous page" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button type="button" id="next-page" aria-label="Next page" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <p class="privacy-note">Demo only. Customer information and documents are kept in page memory and are cleared when you close or refresh this page.</p>
+    </section>
+
+    <footer class="dashboard-footer">© <span id="year"></span> MNA Insurance · Demo workspace</footer>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
+</html>
